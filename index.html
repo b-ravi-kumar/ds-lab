@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DS Lab: learn data structures</title>
+<meta name="description" content="An interactive offline-first data structures course from beginner to advanced with 18 topics, animated visualizers, Python code, real-world uses, and scored quizzes.">
+<meta name="theme-color" content="#4b3df5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DS Lab">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="claude:search" content="An interactive data structures course from beginner to advanced. Read each topic, see real-world uses and Python code, try animated blocks, and pass a short quiz to fill the progress bar.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem('dslab-theme');if(t=='light'||t=='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light;--bg:#eef1fb;--card:#fff;--ink:#181a3a;--mute:#585c7e;--line:#d3d8ee;--a:#4b3df5;--on:#fff;--ok:#0b7a53;--no:#c22f55;--hi:#ffcb45;--k:#6a2bd9;--s:#0a6b45;--c:#5d6178;--n:#a14400;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12132b;--card:#1c1e3f;--ink:#eceeff;--mute:#a9add4;--line:#333764;--a:#978dff;--on:#12132b;--ok:#4fd6a2;--no:#ff7f9e;--k:#c5a8ff;--s:#73e0b0;--c:#a9add4;--n:#ffb977}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12132b;--card:#1c1e3f;--ink:#eceeff;--mute:#a9add4;--line:#333764;--a:#978dff;--on:#12132b;--ok:#4fd6a2;--no:#ff7f9e;--k:#c5a8ff;--s:#73e0b0;--c:#a9add4;--n:#ffb977}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Atkinson Hyperlegible',system-ui,sans-serif}
+header,main{max-width:1000px;margin:auto;padding:16px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 8px}
+h3{margin-top:22px;font-size:1.1rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.top h1{margin:0}
+#bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin:8px 0}
+#bar button{height:26px;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--card);cursor:pointer;transition:.4s}
+#bar .done{background:var(--ok);transform:scaleY(1.2)}#bar .cur{outline:3px solid var(--hi)}
+main{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px}
+aside{min-width:0}
+#q{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px}
+nav{display:flex;flex-direction:column;gap:4px}
+button{font:inherit;color:inherit}
+nav button,.btn,.opt{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;transition:transform .2s}
+nav button:hover,.opt:hover{transform:translateX(3px)}
+.btn:hover{transform:translateY(-2px)}
+button:focus-visible,#q:focus-visible{outline:3px solid var(--hi)}
+nav .cur,.btn{background:var(--a);color:var(--on);border-color:transparent}
+.btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost.warn{border-color:var(--no);color:var(--no)}
+article{background:var(--card);border-radius:22px;padding:clamp(16px,4vw,34px);animation:in .4s}
+article,h2,p{overflow-wrap:anywhere}
+.real{border-left:5px solid var(--hi);padding-left:14px}
+pre{background:var(--bg);padding:14px;border-radius:12px;overflow-x:auto;font-size:14px}
+.k{color:var(--k);font-weight:700}.s{color:var(--s)}.c{color:var(--c)}.n{color:var(--n)}
+#viz{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start;min-height:54px;margin:10px 0}
+#viz span{font-weight:700;animation:pop .35s backwards}
+#viz .cell{display:flex;flex-direction:column;align-items:center;gap:2px;width:auto;height:auto;background:none;color:var(--ink);font-size:13px}
+#viz .box{min-width:46px;height:46px;padding:0 6px;border-radius:10px;background:var(--a);color:var(--on);display:grid;place-items:center}
+#viz .hl .box{background:var(--hi);color:#181a3a}
+#viz.v{flex-direction:column-reverse}#viz.v .cell{flex-direction:row;gap:8px}
+#viz .bar{width:34px;border-radius:6px 6px 0 0;background:var(--a)}#viz .hl .bar{background:var(--hi)}
+#viz svg{width:100%;max-width:520px;height:auto}
+svg line{stroke:var(--mute);stroke-width:2}
+svg circle{fill:var(--a)}svg circle.hl{fill:var(--hi)}
+svg text{fill:var(--on);font-size:13px;font-weight:700;text-anchor:middle}svg .hl+text{fill:#181a3a}
+.opt{display:block;width:100%;margin:6px 0}
+.opt:disabled{cursor:default;transform:none;opacity:1}.opt:not(.ok,.no):disabled{color:var(--mute)}
+.opt.ok{background:var(--ok);color:var(--on);animation:pop .4s}.opt.no{background:var(--no);color:var(--on);animation:shake .3s}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.done-card{border:3px solid var(--ok);border-radius:14px;padding:14px;margin:18px 0}
+[hidden]{display:none!important}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(max-width:700px){
+ main{grid-template-columns:minmax(0,1fr)}
+ nav{flex-direction:row;overflow-x:auto;padding-right:32px;scrollbar-width:thin;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ nav button{white-space:nowrap;scroll-snap-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:34px;height:34px;border-radius:9px;display:block}
+dialog#syncDlg{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:460px;width:calc(100% - 32px);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+dialog#syncDlg::backdrop{background:rgba(12,13,32,.55)}
+dialog#syncDlg h2{font-size:1.3rem;margin-bottom:6px}
+dialog#syncDlg p{margin:0 0 12px;color:var(--mute);font-size:.95rem}
+.sync-status{font-size:.9rem;padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-bottom:14px}
+.sync-actions{display:flex;flex-direction:column;gap:8px}
+.sync-actions .row{justify-content:flex-end;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand">
+   <img src="./icon.svg" alt="" width="34" height="34">
+   <h1>DS Lab</h1>
+  </div>
+  <div class="row">
+   <button type="button" class="btn btn-ghost" id="install" hidden>Install app</button>
+   <button type="button" class="btn btn-ghost" id="syncBtn">Progress file</button>
+   <button type="button" class="btn btn-ghost" id="reset">Reset progress</button>
+   <button type="button" class="btn" id="theme"></button>
+  </div>
+ </div>
+ <div id="stat" aria-live="polite"></div>
+ <div id="bar"></div>
+</header>
+<main>
+ <aside>
+  <input id="q" type="search" placeholder="Filter topics" aria-label="Filter topics by name or keyword">
+  <nav id="nav" aria-label="Topics"></nav>
+  <p id="none" hidden>No matching topics.</p>
+ </aside>
+ <article id="page"></article>
+</main>
+<dialog id="syncDlg" aria-labelledby="syncTitle">
+ <h2 id="syncTitle">Progress File Sync</h2>
+ <p>Your progress always saves automatically in this browser. You can also attach or back up <code>ds-lab-progress.json</code>.</p>
+ <div class="sync-status" id="syncStatus" aria-live="polite">Saved locally in this browser.</div>
+ <div class="sync-actions">
+  <button type="button" class="btn" id="attachNew">Create &amp; attach ds-lab-progress.json</button>
+  <button type="button" class="btn btn-ghost" id="attachOpen">Attach existing JSON file</button>
+  <button type="button" class="btn btn-ghost" id="exportJson">Export ds-lab-progress.json</button>
+  <button type="button" class="btn btn-ghost" id="importJson">Import JSON file</button>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <div class="row">
+   <button type="button" class="btn btn-ghost" id="detachFile" hidden>Detach file</button>
+   <button type="button" class="btn btn-ghost" id="closeSync">Close</button>
+  </div>
+ </div>
+</dialog>
+<script>
+// name | idea | in depth | real world | practice task | code | [question, correct, wrong, wrong] x2
+const T=[
+['Basics and Big O','A data structure organises data so you can use it efficiently. Big O describes how work grows as input grows.','Common order: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ). Drop constants and judge both time and extra space.','Finding a contact by scrolling is O(n). Jumping through a sorted list by halves is O(log n).','Count the steps of a nested loop for n = 10 and n = 100.','for i in range(n):\n    for j in range(n):\n        print(i, j)   # O(n²)',['Two nested loops over n items cost','O(n²)','O(n)','O(log n)'],['O(3n + 5) simplifies to','O(n)','O(3n)','O(5)']],
+['Arrays','Items stored side by side and reached by index.','Index access is O(1). Inserting in the middle shifts items, O(n). Dynamic arrays such as Python lists double or grow capacity, so append is amortised O(1).','Image pixels and cinema seat rows.','Reverse an array in place using two pointers.','a=[10,20,30]\na.append(40)\na.insert(1,15)\nprint(a[2])  # 20',['Reading a[i] costs','O(1)','O(n)','O(log n)'],['Inserting at the front costs','O(n)','O(1)','O(log n)']],
+['Strings','A sequence of characters.','In Python and Java strings are immutable, so repeated concatenation can cost O(n²). Learn two pointers, sliding window and KMP matching, O(n+m).','Search bars and DNA matching.','Check whether a word is a palindrome.','s="level"\nprint(s==s[::-1])  # True',['A better way to join many strings is','join()','+= in a loop','recursion'],['KMP search runs in','O(n+m)','O(n·m²)','O(1)']],
+['Linked lists','Nodes, each pointing to the next.','Singly, doubly and circular forms exist. Insert at the head is O(1); search is O(n). Fast and slow pointers detect cycles.','Music playlists and browser history.','Reverse a linked list.','class Node:\n    def __init__(self,v,n=None): self.v,self.next=v,n\ndef reverse(h):\n    p=None\n    while h: h.next,p,h=p,h,h.next\n    return p',['Insert at the head costs','O(1)','O(n)','O(n²)'],['A cycle can be found using','fast and slow pointers','binary search','sorting']],
+['Stacks','Last in, first out (LIFO).','Push, pop and peek are O(1). Stacks power function calls, recursion, expression evaluation and depth-first search.','The undo button.','Check whether brackets are balanced.','st=[]\nst.append(1); st.append(2)\nprint(st.pop())  # 2',['A stack follows','LIFO','FIFO','random order'],['Recursion relies on the','call stack','queue','heap sort']],
+['Queues','First in, first out (FIFO).','Variants: circular queue, deque (both ends) and priority queue. Use deque, since list.pop(0) is O(n).','Printer jobs and ticket lines.','Simulate a ticket counter.','from collections import deque\nq=deque([1,2])\nq.append(3)\nprint(q.popleft())  # 1',['A queue follows','FIFO','LIFO','sorted order'],['A deque allows changes at','both ends','one end only','the middle only']],
+['Hash tables','Keys map to values through a hash function.','Average lookup is O(1), worst O(n). Collisions are handled by chaining or open addressing. Resizing keeps the load factor low.','Phone contacts and caches.','Count how often each word appears.','c={}\nfor w in "a b a".split():\n    c[w]=c.get(w,0)+1\nprint(c)  # {\'a\': 2, \'b\': 1}',['Average lookup cost is','O(1)','O(n)','O(n log n)'],['Two keys in one slot is a','collision','overflow','rotation']],
+['Trees','A hierarchy with a root, children and leaves.','Binary trees have up to two children. Traversals: preorder, inorder, postorder (depth first) and level order (uses a queue).','Folders on your computer and the HTML DOM.','Find the height of a tree.','def inorder(n):\n    if n:\n        inorder(n.left); print(n.val); inorder(n.right)',['Level order traversal uses a','queue','stack','hash table'],['A tree with n nodes has this many edges','n − 1','n','n + 1']],
+['Binary search trees','Smaller keys go left, larger keys go right.','Search, insert and delete are O(h): about log n when balanced, n when skewed. Inorder traversal gives sorted keys.','A sorted index of student roll numbers.','Insert 50, 30, 70, 20 and draw the tree.','def search(n,k):\n    while n and n.val!=k:\n        n=n.left if k<n.val else n.right\n    return n',['Inorder traversal of a BST is','sorted','reversed','random'],['Worst-case search in a skewed BST is','O(n)','O(1)','O(log n)']],
+['AVL and red-black trees','BSTs that rebalance themselves.','AVL keeps subtree heights within 1 using rotations (LL, RR, LR, RL). Red-black trees use colour rules with fewer rotations on updates. Both give O(log n).','Java TreeMap uses a red-black tree.','Insert 10, 20, 30 into an AVL tree and rotate.','def rotate_left(x):\n    y=x.right\n    x.right,y.left=y.left,x\n    return y',['AVL balance factor must be','-1, 0 or 1','always 0','below 5'],['Inserting 10, 20, 30 needs a','left rotation','right rotation','no rotation']],
+['Heaps','A complete binary tree where each parent beats its children.','Min heap keeps the smallest at the root. Peek is O(1), push and pop O(log n), building a heap O(n). Stored in an array: children of i are 2i+1 and 2i+2.','Hospital emergency triage.','Find the 3 largest numbers in a list.','import heapq\nh=[5,1,4]\nheapq.heapify(h)\nprint(heapq.heappop(h))  # 1',['A min heap root is the','smallest item','largest item','median'],['Children of index 1 are at','3 and 4','2 and 3','4 and 5']],
+['Tries','A tree that stores words one letter per edge.','Insert and search are O(L) for word length L. Shared prefixes are stored once, at the cost of memory.','Search autocomplete.','Store cat, car and dog; list words starting "ca".','root={}\nfor w in ["cat","car"]:\n    n=root\n    for ch in w: n=n.setdefault(ch,{})\n    n["$"]=True',['Trie search time depends on','word length','number of words','alphabet order'],['Tries are ideal for','prefix search','sorting floats','matrix maths']],
+['Graphs','Vertices joined by edges.','Directed or undirected, weighted or not. An adjacency list uses O(V+E) space; a matrix uses O(V²).','Social networks and road maps.','Draw your friend circle as an adjacency list.','g={"A":["B","C"],"B":["A"],"C":["A"]}',['Best for a sparse graph is an','adjacency list','adjacency matrix','stack'],['A matrix needs space','O(V²)','O(V)','O(log V)']],
+['Graph algorithms','Ways to explore and optimise graphs.','BFS finds fewest edges; DFS explores deeply. Dijkstra needs non-negative weights; Bellman-Ford allows negative ones. Prim and Kruskal build spanning trees; topological sort orders a DAG.','Map route finding.','Run BFS by hand on your friend graph.','from collections import deque\ndef bfs(g,s):\n    seen,q={s},deque([s])\n    while q:\n        u=q.popleft(); print(u)\n        for v in g[u]:\n            if v not in seen: seen.add(v); q.append(v)',['Shortest path in an unweighted graph uses','BFS','DFS','heap sort'],['Dijkstra fails with','negative weights','many vertices','undirected edges']],
+['Searching and sorting','Algorithms that find and order data.','Binary search needs sorted data, O(log n). Bubble, selection and insertion sort are O(n²) worst case. Merge sort is O(n log n); quicksort averages O(n log n). Counting and radix sort suit small key ranges.','Sorting shop items by price.','Trace binary search for 23.','def bsearch(a,x):\n    l,r=0,len(a)-1\n    while l<=r:\n        m=(l+r)//2\n        if a[m]==x: return m\n        if a[m]<x: l=m+1\n        else: r=m-1\n    return -1',['Binary search requires','sorted data','a linked list','unique words'],['Merge sort worst case is','O(n log n)','O(n²)','O(n)']],
+['Disjoint set (union find)','Tracks which items belong to the same group.','Path compression plus union by rank makes operations nearly O(1) amortised. Used in Kruskal.','Checking whether two computers are connected.','Union (1,2) and (2,3), then test 1 and 3.','p=list(range(5))\ndef find(x):\n    if p[x]!=x: p[x]=find(p[x])\n    return p[x]\ndef union(a,b): p[find(a)]=find(b)',['Union find answers','are these connected?','which is largest?','what is sorted?'],['Path compression makes later finds','faster','slower','sorted']],
+['Segment and Fenwick trees','Fast answers about ranges that keep changing.','Both update and query in O(log n). Fenwick is compact and great for prefix sums; segment trees also handle range min or max.','Live score totals over a date range.','Build prefix sums for [2,4,1,3].','t=[0]*9  # use i = 1..8; index 0 is unused\ndef add(i,v):  # i = 0 would loop forever\n    while i<len(t): t[i]+=v; i+=i&-i\ndef total(i):\n    s=0\n    while i: s+=t[i]; i-=i&-i\n    return s',['A Fenwick query costs','O(log n)','O(n)','O(n²)'],['These trees suit','range queries with updates','string printing','undo history']],
+['B-trees and advanced structures','Structures for huge or special workloads.','B and B+ trees hold many keys per node to cut disk reads. Skip lists give expected O(log n). Bloom filters test membership in little memory: false positives happen, false negatives do not (standard form, no deletions). An LRU cache pairs a hash map with a doubly linked list.','Database indexes and browser caches.','Design an LRU cache of size 2.','from collections import OrderedDict\nc=OrderedDict()\nc["a"]=1; c["b"]=2\nc.move_to_end("a")\nc.popitem(last=False)  # removes b',['Database indexes commonly use','B+ trees','stacks','tries only'],['A standard Bloom filter can give','false positives','false negatives','exact values']]
+];
+let done=[],cur=0;
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+try{const r=JSON.parse(get('dslab'));if(Array.isArray(r))done=[...new Set(r.filter(x=>Number.isInteger(x)&&x>=0&&x<T.length))]}catch(e){}
+const c0=Number(get('dslab-cur'));if(Number.isInteger(c0)&&c0>=0&&c0<T.length)cur=c0;
+const WHY=[['Each of n passes runs n times.','Constants are dropped.'],['The address is computed from the index.','Every item must shift right.'],['join builds the result once.','It never rescans matched text.'],['Only two links change.','A fast pointer laps a slow one inside a loop.'],['The newest item leaves first.','Each call is pushed until it returns.'],['The oldest item leaves first.','Deque means double-ended queue.'],['Hashing jumps straight to a bucket.','Different keys can share a bucket.'],['A queue visits nodes in arrival order.','Every node except the root has one parent edge.'],['Left, node, right visits keys in order.','A skewed tree is just a chain.'],['A larger gap triggers rotation.','The chain leans right, so rotate left.'],['Every parent is no larger than its children.','Use 2i+1 and 2i+2.'],['You follow one edge per letter.','Words with a prefix share a path.'],['It stores only edges that exist.','It has one cell per vertex pair.'],['BFS explores level by level.','It assumes a settled distance never improves.'],['Halving needs a known order.','It always splits in half and merges in linear time.'],['A shared root means same group.','Nodes get linked nearer the root.'],['It jumps by powers of two.','Both queries and updates are logarithmic.'],['Wide nodes mean fewer disk reads.','Other items may have set the same bits.']];
+const N='class N:\n    def __init__(self,val,left=None,right=None):\n        self.val,self.left,self.right=val,left,right\n';
+const EX={7:'inorder(N(2,N(1),N(3)))  # prints 1, 2, 3',8:'print(search(N(50,N(30),N(70)),70).val)  # 70',9:'r=rotate_left(N(10,None,N(20,None,N(30))))\nprint(r.val,r.left.val,r.right.val)  # 20 10 30',13:'bfs({"A":["B","C"],"B":["A"],"C":["A"]},"A")  # prints A, B, C',14:'print(bsearch([4,9,15,23,42],23))  # 3',15:'union(1,2); union(2,3)\nprint(find(1)==find(3))  # True',16:'add(2,5); add(4,1)\nprint(total(4))  # 6'};
+const $=id=>document.getElementById(id),calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(tag,txt='',cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e};
+const btn=(t,f,cls='btn')=>{const b=el('button',t,cls);b.type='button';b.onclick=f;return b};
+const row=(...a)=>{const r=el('div','','row');r.append(...a);return r};
+function code(text){
+ const pre=el('pre'),re=/(#.*$)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(def|class|for|in|while|if|else|return|from|import|and|not|None|True|False)\b|\b(\d+)\b/gm;
+ let at=0,m;while(m=re.exec(text)){pre.append(text.slice(at,m.index),el('span',m[0],m[1]?'c':m[2]?'s':m[3]?'k':'n'));at=re.lastIndex}
+ pre.append(text.slice(at));
+ const b=btn('Copy code',async()=>{let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){const a=el('textarea',text);document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(x){}a.remove();b.focus()}b.textContent=ok?'Copied!':'Copy failed: select the code';setTimeout(()=>b.textContent='Copy code',1500)});
+ return [row(b),pre];
+}
+let timer;
+function svg(nodes,edges,label){
+ const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+ const w=Math.max(120,...nodes.map(n=>n.x+24)),h=Math.max(60,...nodes.map(n=>n.y+24)),g=mk('svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});
+ edges.forEach(([a,b])=>g.append(mk('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y})));
+ nodes.forEach(n=>{const t=mk('text',{x:n.x,y:n.y+5});t.textContent=n.v;g.append(mk('circle',{cx:n.x,cy:n.y,r:17,class:n.hl?'hl':''}),t)});
+ return g;
+}
+function tree(root,hl,isBin=false){
+ const nodes=[],edges=[];let x=0;
+ if(isBin){
+  (function lay(t,d){
+   if(!t)return null;
+   const l=lay(t.k&&t.k[0],d+1);
+   const p={v:t.v,hl:t.v===hl,y:24+d*56,x:24+x++*36};
+   nodes.push(p);
+   const r=lay(t.k&&t.k[1],d+1);
+   if(l)edges.push([p,l]);
+   if(r)edges.push([p,r]);
+   return p;
+  })(root,0);
+ }else{
+  (function lay(t,d){
+   const kids=(t.k||[]).filter(Boolean).map(c=>lay(c,d+1));
+   const p={v:t.v,hl:t.v===hl,y:24+d*56,x:kids.length?kids.reduce((s,c)=>s+c.x,0)/kids.length:24+x++*42};
+   nodes.push(p);kids.forEach(c=>edges.push([p,c]));return p;
+  })(root,0);
+ }
+ return svg(nodes,edges,'Tree with nodes '+nodes.map(n=>n.v).join(', '));
+}
+const bin=n=>n&&{v:n.v,k:n.l||n.r?[bin(n.l),bin(n.r)]:[]};
+const H=n=>n?n.h:0,fix=n=>(n.h=1+Math.max(H(n.l),H(n.r)),n);
+const rl=n=>{const y=n.r;n.r=y.l;y.l=fix(n);return fix(y)},rr=n=>{const y=n.l;n.l=y.r;y.r=fix(n);return fix(y)};
+function ins(n,v,avl){
+ if(!n)return{v,h:1};const s=v<n.v?'l':'r';n[s]=ins(n[s],v,avl);fix(n);if(!avl)return n;
+ const d=H(n.l)-H(n.r);
+ if(d>1){if(H(n.l.l)<H(n.l.r))n.l=rl(n.l);return rr(n)}
+ if(d<-1){if(H(n.r.r)<H(n.r.l))n.r=rr(n.r);return rl(n)}
+ return n;
+}
+function viz(i){
+ const v=el('div');v.id='viz';const cap=el('p');cap.setAttribute('aria-live','polite');const ctl=row();
+ let activeAnim=null;
+ const add=(t,f)=>ctl.append(btn(t,()=>{clearInterval(timer);activeAnim=null;f()}));
+ const blocks=(a,hl=[],lab=(x,j)=>j,arrow)=>v.replaceChildren(...a.flatMap((x,j)=>{const c=el('span','','cell'+(hl.includes(j)?' hl':''));c.append(el('span',x,'box'),el('small',lab(x,j)));return arrow?[c,el('b','→')]:[c]}),...(arrow?[el('b','None')]:[]));
+ const bars=(a,hl)=>v.replaceChildren(...a.map((x,j)=>{const c=el('span','','cell'+(hl.includes(j)?' hl':'')),b=el('span','','bar');b.style.height=x*3+'px';c.append(b,el('small',x));return c}));
+ const say=t=>cap.textContent=t;
+ const play=(label,frames)=>{
+  let k=0;
+  const b=btn(label,()=>{
+   clearInterval(timer);
+   if(calm()){
+    if(activeAnim!==b)k=0;
+    activeAnim=b;
+    frames[k]();
+    k++;
+    if(k<frames.length)cap.textContent+=` (Step ${k}/${frames.length} — click again for next)`;
+    else{cap.textContent+=` (Done — click to replay)`;k=0}
+   }else{
+    activeAnim=b;
+    k=0;
+    const step=()=>{frames[k]();k++;if(k>=frames.length){clearInterval(timer);k=0}};
+    step();
+    if(frames.length>1)timer=setInterval(step,700);
+   }
+  });
+  ctl.append(b);
+ };
+ let a=[1,2,3],n=3;
+ if(i==1||i==2){a=i==1?[10,20,30,40]:[...'level'];blocks(a);
+  add('Access middle',()=>{const m=a.length>>1;blocks(a,[m]);say(`Read index ${m}: ${a[m]}`)});
+  add('Change first',()=>{a[0]=i==1?a[0]+1:'n';blocks(a,[0]);say('Index 0 modified.'+(i==2?' Python strings are immutable, so this is a character array.':''))});
+  const f=[];let t=a.length;for(let l=0,r=t-1;l<r;l++,r--)f.push(()=>{[a[l],a[r]]=[a[r],a[l]];blocks(a,[l,r]);say(`Swapped indices ${l} and ${r}.`)});
+  play('Reverse (two pointers)',f);
+ }else if([3,4,5].includes(i)){
+  const d=()=>{if(i==4)v.className='v';blocks(a,[],(x,j)=>i==3?(j?'':'Head'):i==4?(j==a.length-1?'← Top':''):[j?'':'Front',j==a.length-1?'Rear':''].join(' ').trim(),i==3);if(!a.length)say('Empty.')};
+  d();add(i==4?'Push':i==5?'Enqueue':'Add at tail',()=>{if(!a.length)n=0;if(a.length<8)a.push(++n);say('Added.');d()});
+  add(i==4?'Pop':i==5?'Dequeue':'Remove head',()=>{say('Removed.');i==4?a.pop():a.shift();d()});
+ }else if(i==6){
+  const keys=['amy','bob','cat','dan','eve','fay'];let b=[[],[],[],[],[]],k=0;const d=h=>blocks(b.map(x=>x.join(', ')||'–'),[h]);d();
+  add('Insert sample key',()=>{if(k==keys.length){k=0;b=b.map(()=>[])}const key=keys[k++],h=[...key].reduce((s,c)=>s+c.charCodeAt(0),0)%5;b[h].push(key);d(h);say(`${key} goes to bucket ${h}${b[h].length>1?' (collision, chained)':''}.`)});
+ }else if([7,8,9,10].includes(i)){
+  const seq=i==9?[10,20,30,40,50,25]:i==10?[9,5,7,1,3,2]:[50,30,70,20,40,60];let vals=[],root;
+  const heapNode=j=>j<vals.length?{v:vals[j],k:2*j+1<vals.length?[heapNode(2*j+1),heapNode(2*j+2)]:[]}:null;
+  const d=h=>{if(!vals.length)return v.replaceChildren('Empty tree');v.replaceChildren(tree(i==10?heapNode(0):bin(root),h,true))};
+  const insert=()=>{if(vals.length==seq.length){vals=[];root=null}const x=seq[vals.length];vals.push(x);
+   if(i==10){for(let j=vals.length-1;j&&vals[j]<vals[j-1>>1];j=j-1>>1)[vals[j],vals[j-1>>1]]=[vals[j-1>>1],vals[j]]}else root=ins(root,x,i==9);d(x);say(`Inserted ${x}.`)};
+  insert();insert();insert();add('Insert next',insert);
+  add('Traverse',()=>{const out=[];if(i==10||i==7){const q=[i==10?heapNode(0):bin(root)];while(q.length){const t=q.shift();if(t){out.push(t.v);q.push(...t.k)}}}else(function w(t){if(t){w(t.l);out.push(t.v);w(t.r)}})(root);
+   let k=0;const step=()=>{d(out[k]);say((i==10||i==7?'Level order: ':'Inorder: ')+out.slice(0,++k).join(', '));if(k==out.length)clearInterval(timer)};
+   if(calm()){d();say((i==10||i==7?'Level order: ':'Inorder: ')+out.join(', '))}else{step();timer=setInterval(step,700)}});
+ }else if(i==11){
+  const words=['cat','car','cow','dog'];let k=0;const d=()=>{const t={v:'•',k:[]};words.slice(0,k).forEach(w=>{let p=t;for(const c of w){let q=p.k.find(x=>x.v==c);if(!q)p.k.push(q={v:c,k:[]});p=q}});v.replaceChildren(tree(t,null,false))};
+  const next=()=>{k=k%words.length+1;d();say('Words: '+words.slice(0,k).join(', '))};next();add('Insert next word',next);
+ }else if(i==12||i==13){
+  const P=[['A',30,75],['B',110,25],['C',110,125],['D',200,25],['E',200,125]].map(([v,x,y])=>({v,x,y})),E=[[0,1],[0,2],[1,3],[2,4],[3,4]];
+  const d=seen=>{P.forEach((p,j)=>p.hl=seen.includes(j));v.replaceChildren(svg(P,E.map(([x,y])=>[P[x],P[y]]),'Graph edges AB, AC, BD, CE, DE'))};d([]);
+  play('Run BFS from A',[0,1,2,3,4].map(k=>()=>{d([0,1,2,3,4].slice(0,k+1));say('Visited: '+'ABCDE'.slice(0,k+1).split('').join(', '))}));
+ }else if(i==0||i==14){
+  const s=[4,9,15,23,42,57,61];bars(s,[]);
+  play('Binary search for 15',[[3,'23, too big: go left'],[1,'9, too small: go right'],[2,'15: found']].map(([m,t])=>()=>{bars(s,[m]);say(`mid index ${m} is ${t}.`)}));
+  const b=[30,10,50,20,40],f=[];{const w=[...b];for(let p=0;p<w.length-1;p++)for(let j=0;j<w.length-1-p;j++){if(w[j]>w[j+1])[w[j],w[j+1]]=[w[j+1],w[j]];const snap=[...w];f.push(()=>{bars(snap,[j,j+1]);say(`Bubble sort: compared positions ${j} and ${j+1}.`)})}}
+  play('Bubble sort',f);
+ }else if(i==15){
+  let p=[0,1,2,3,4];const find=x=>p[x]==x?x:p[x]=find(p[x]),d=h=>blocks(p,h,(x,j)=>'item '+j);d([]);
+  const pairs=[[1,2],[3,4],[2,4]];let k=0;add('Union next pair',()=>{if(k==pairs.length){k=0;p=[0,1,2,3,4]}const[x,y]=pairs[k++];p[find(x)]=find(y);d([x,y]);say(`Joined ${x} and ${y}. Boxes show parents.`)});
+ }else if(i==16){
+  const x=[2,4,1,3];const d=h=>blocks(x,h);d([]);let k=0;
+  add('Prefix sum next',()=>{k=k%4+1;d([...Array(k).keys()]);say(`Sum of first ${k}: ${x.slice(0,k).reduce((s,y)=>s+y)}`)});
+  add('Add 5 to index 1',()=>{x[1]+=5;d([1]);say('Updated; a Fenwick tree adjusts only O(log n) entries.')});
+ }else{
+  let c=[];const d=()=>{blocks(c,[c.length-1],(y,j)=>j==c.length-1?'Newest':j?'':'Oldest');if(!c.length)say('LRU cache, capacity 2. Use a key.')};d();
+  ['A','B','C'].forEach(key=>add('Use '+key,()=>{c=c.filter(y=>y!=key);c.push(key);const out=c.length>2?c.shift():'';d();say(out?`Evicted ${out}.`:`Used ${key}.`)}));
+ }
+ return [v,cap,ctl];
+}
+function filter(){const q=$('q').value.trim().toLowerCase();let n=0;[...$('nav').children].forEach((b,i)=>{b.hidden=!T[i].slice(0,6).join(' ').toLowerCase().includes(q);if(!b.hidden)n++});$('none').hidden=!!n}
+function banner(){
+ const c=$('card');if(!c)return;const all=done.length==T.length;c.hidden=!all&&cur!=T.length-1;
+ c.replaceChildren(el('h3',all?'Course complete! 🎉':'You reached the last topic'),el('p',`${done.length} of ${T.length} topics passed.`),row(btn('Review from start',()=>go(0)),btn('Reset progress',()=>{$('reset').scrollIntoView({block:'center'});$('reset').focus();arm()},'btn btn-ghost')));
+}
+function chrome(){
+ $('stat').textContent=`${done.length} of ${T.length} topics passed (${Math.round(done.length/T.length*100)}%)`;
+ ['bar','nav'].forEach(id=>{const box=$(id),x=box.scrollLeft,f=[...box.children].indexOf(document.activeElement);
+  box.replaceChildren(...T.map((t,i)=>{const ok=done.includes(i),b=btn(id=='nav'?(ok?'✓ ':'')+t[0]:'',()=>go(i),(ok?'done ':'')+(i==cur?'cur':''));b.title=t[0];b.setAttribute('aria-label',t[0]+(ok?' (passed)':''));if(id=='nav'&&i==cur)b.setAttribute('aria-current','step');return b}));
+  box.scrollLeft=x;if(f>=0)box.children[f].focus({preventScroll:true})});
+ filter();banner();
+}
+function quiz(i,host){
+ const qs=T[i].slice(6),right=new Set,score=el('p'),bar=el('progress');score.setAttribute('aria-live','polite');bar.max=qs.length;bar.value=0;bar.setAttribute('aria-label','Questions answered correctly');
+ const upd=()=>{score.textContent=`${right.size} / ${qs.length} answered correctly`;bar.value=right.size};upd();
+ host.replaceChildren(el('h3','Quiz: answer every question correctly to pass'),score,bar);
+ qs.forEach(([q,...o],k)=>{const g=el('div'),note=el('p');g.setAttribute('role','group');g.setAttribute('aria-label',q);note.setAttribute('aria-live','polite');g.append(el('p',q));
+  o.map((t,j)=>[Math.random(),t,j]).sort((a,b)=>a[0]-b[0]).forEach(([,t,j])=>{const b=el('button',t,'opt');b.type='button';b.dataset.j=j;b.onclick=()=>{
+   g.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.j=='0'){x.classList.add('ok');x.textContent='✓ '+x.textContent}});
+   if(j){b.classList.add('no');b.textContent='✗ '+t}else right.add(k);
+   note.textContent=(j?`Not quite. The answer is ${o[0]}. `:'Correct! ')+WHY[i][k];upd();
+   if(right.size===qs.length&&!done.includes(i)){done.push(i);set('dslab',JSON.stringify(done));syncSave();chrome()}};g.append(b)});
+  g.append(note);host.append(g)});
+ host.append(btn('Try again / Shuffle',()=>{quiz(i,host);host.querySelector('.opt').focus()}));
+}
+function show(i){
+ clearInterval(timer);cur=i;set('dslab-cur',i);
+ const [name,idea,deep,real,task,src]=T[i],p=$('page'),h=el('h2',name),q=el('div'),card=el('div','','done-card');h.tabIndex=-1;card.id='card';
+ const full=([7,8,9].includes(i)?N:'')+src+(EX[i]?'\n\n'+EX[i]:'');
+ const prev=btn('Previous',()=>go(i-1)),next=btn('Next',()=>go(i+1));prev.hidden=!i;next.hidden=i==T.length-1;
+ p.replaceChildren(h,el('p',idea),el('h3','Go deeper'),el('p',deep),el('h3','Real world'),el('p',real,'real'),el('h3','Code'),...code(full),el('h3','Practise'),el('p',task),el('h3','Visualise'),...viz(i),q,card,row(prev,next));
+ quiz(i,q);p.style.animation='none';p.offsetWidth;p.style.animation='';chrome();
+ const nav=$('nav'),b=nav.children[i];
+ if(b&&b.hidden&&$('q').value){$('q').value='';filter()}
+ if(matchMedia('(max-width:700px)').matches&&b&&!b.hidden){
+  const left=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2;
+  nav.scrollTo({left:Math.max(0,left),behavior:calm()?'auto':'smooth'});
+ }
+}
+function go(i){if(i<0||i>=T.length)return;show(i);const h=$('page').querySelector('h2');h.focus({preventScroll:true});h.scrollIntoView({block:'nearest'})}
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+function label(){const d=dark();$('theme').textContent=d?'Light mode':'Dark mode';$('theme').setAttribute('aria-pressed',d)}
+$('theme').onclick=()=>{const t=dark()?'light':'dark';document.documentElement.dataset.theme=t;set('dslab-theme',t);label()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',label);
+new MutationObserver(label).observe(document.documentElement,{attributeFilter:['data-theme']});
+let armed;
+function disarm(){clearTimeout(armed);armed=0;$('reset').textContent='Reset progress';$('reset').classList.remove('warn')}
+function arm(){clearTimeout(armed);$('reset').textContent='Press again to confirm reset';$('reset').classList.add('warn');armed=setTimeout(disarm,5000)}
+$('reset').onclick=()=>{if(!armed)return arm();disarm();done=[];try{localStorage.removeItem('dslab')}catch(e){}syncSave();show(cur)};
+$('q').oninput=filter;
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest?.('input,textarea,select,button,pre,[contenteditable]'))return;if(e.key=='ArrowLeft')go(cur-1);if(e.key=='ArrowRight')go(cur+1)});
+
+// --- PWA Install, Service Worker & Progress File Sync ---
+let fileHandle=null,deferredPrompt=null;
+const payload=()=>JSON.stringify({app:'ds-lab',version:1,done:[...done].sort((a,b)=>a-b),cur,updatedAt:new Date().toISOString()},null,2);
+const setSyncStatus=m=>{const s=$('syncStatus');if(s)s.textContent=m};
+async function syncSave(){
+ if(!fileHandle)return;
+ try{
+  const w=await fileHandle.createWritable();
+  await w.write(payload());
+  await w.close();
+  setSyncStatus('Auto-saved to '+fileHandle.name+' at '+new Date().toLocaleTimeString());
+ }catch(e){setSyncStatus('Could not auto-save to attached file. Use Export JSON or re-attach.')}
+}
+function applyImported(raw){
+ const d=JSON.parse(raw);
+ const list=Array.isArray(d)?d:(Array.isArray(d?.done)?d.done:null);
+ if(!list)throw new Error('Invalid format');
+ done=[...new Set(list.filter(x=>Number.isInteger(x)&&x>=0&&x<T.length))];
+ set('dslab',JSON.stringify(done));
+ if(Number.isInteger(d?.cur)&&d.cur>=0&&d.cur<T.length){cur=d.cur;set('dslab-cur',cur)}
+ show(cur);
+}
+const dlg=$('syncDlg');
+$('syncBtn').onclick=()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
+$('closeSync').onclick=()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open')};
+dlg.addEventListener('click',e=>{if(e.target===dlg&&dlg.close)dlg.close()});
+$('exportJson').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([payload()],{type:'application/json'}));
+ a.download='ds-lab-progress.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ setSyncStatus('Exported ds-lab-progress.json.');
+};
+$('importJson').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{
+ const f=e.target.files?.[0];if(!f)return;
+ try{applyImported(await f.text());setSyncStatus('Imported '+f.name+' ('+done.length+'/'+T.length+' passed).')}
+ catch(err){setSyncStatus('Invalid progress JSON file.')}
+ e.target.value='';
+};
+const hasFS=typeof window.showSaveFilePicker==='function'&&typeof window.showOpenFilePicker==='function';
+if(!hasFS){
+ $('attachNew').hidden=true;$('attachOpen').hidden=true;
+}else{
+ $('attachNew').onclick=async()=>{
+  try{
+   fileHandle=await showSaveFilePicker({suggestedName:'ds-lab-progress.json',types:[{description:'JSON',accept:{'application/json':['.json']}}]});
+   $('detachFile').hidden=false;await syncSave();
+  }catch(e){if(e.name!=='AbortError')setSyncStatus('File attach canceled or blocked.')}
+ };
+ $('attachOpen').onclick=async()=>{
+  try{
+   const [h]=await showOpenFilePicker({types:[{description:'JSON',accept:{'application/json':['.json']}}]});
+   fileHandle=h;const text=await (await h.getFile()).text();
+   if(text.trim()){try{applyImported(text)}catch(err){}}
+   $('detachFile').hidden=false;await syncSave();
+  }catch(e){if(e.name!=='AbortError')setSyncStatus('File open canceled or blocked.')}
+ };
+ $('detachFile').onclick=()=>{fileHandle=null;$('detachFile').hidden=true;setSyncStatus('File detached. Saving locally in this browser.')};
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('install').hidden=false});
+$('install').onclick=async()=>{
+ if(!deferredPrompt)return;deferredPrompt.prompt();
+ try{await deferredPrompt.userChoice}catch(e){}
+ deferredPrompt=null;$('install').hidden=true;
+};
+addEventListener('appinstalled',()=>{$('install').hidden=true;deferredPrompt=null});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.protocol==='http:')){
+ addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+label();show(cur);
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "DS Lab — Learn Data Structures",
+  "short_name": "DS Lab",
+  "description": "An interactive offline-first data structures course from beginner to advanced with 18 topics, animated visualizers, Python code, real-world uses, and quizzes.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12132b",
+  "theme_color": "#4b3df5",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
